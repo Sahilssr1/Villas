@@ -383,7 +383,7 @@ export function Newsletter() {
         <Reveal>
           <div className="flex items-center justify-center gap-3">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4E6B5A]">
-              [ SKANDIC GAZETTE ]
+              [ STAYLOOPS GAZETTE ]
             </span>
           </div>
 

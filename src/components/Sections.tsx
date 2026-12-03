@@ -34,7 +34,7 @@ export function TrustStrip() {
   ];
 
   return (
-    <section aria-label="Skandic Guarantees" className="border-b border-[#1F382B]/10 bg-[#FAF9F5] py-12">
+    <section aria-label="Stayloops Guarantees" className="border-b border-[#1F382B]/10 bg-[#FAF9F5] py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
@@ -72,7 +72,7 @@ export function Story() {
           </h2>
 
           <p className="mt-6 text-base leading-relaxed text-[#59635D]">
-            Skandic was born from a simple Scandinavian observation: the greatest luxury is not
+            Stayloops was born from a simple Scandinavian observation: the greatest luxury is not
             ostentation, but space, silence, and honest materials. We gathered a curated collection
             of modern architectural villas along the archipelago, crafted from Siberian larch,
             granite bedrock, and floor-to-ceiling glass.
@@ -187,7 +187,7 @@ export function Experiences() {
           </h2>
 
           <p className="mt-4 text-base leading-relaxed text-[#59635D]">
-            Every Skandic booking grants total dominion over the property and its grounds.
+            Every Stayloops booking grants total dominion over the property and its grounds.
             Additional experiences are tailored to your desires, quoted clearly in advance, and
             guided by local experts who respect your tranquility.
           </p>
@@ -255,12 +255,12 @@ export function Comparison() {
     <section className="bg-[#FAF9F5] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl">
-          <Eyebrow number="COMPARE">The Skandic Distinction</Eyebrow>
+          <Eyebrow number="COMPARE">The Stayloops Distinction</Eyebrow>
           <h2 className="mt-3 font-display text-3xl font-semibold text-[#171B18] sm:text-4xl">
             Honest comparison: whole villa vs. resort vs. standard rentals
           </h2>
           <p className="mt-4 text-base text-[#59635D]">
-            We believe in complete transparency. Here is how staying at a Skandic private residence
+            We believe in complete transparency. Here is how staying at a Stayloops private residence
             differs from conventional luxury stays.
           </p>
         </Reveal>
@@ -271,7 +271,7 @@ export function Comparison() {
               <tr className="border-b border-[#1F382B]/15 text-xs uppercase tracking-wider text-[#59635D]">
                 <th className="py-4 font-semibold text-[#171B18]">Standard of Living</th>
                 <th className="bg-[#EAF0EB]/80 px-6 py-4 font-semibold text-[#1F382B]">
-                  Skandic Private Villa
+                  Stayloops Private Villa
                 </th>
                 <th className="px-6 py-4 font-medium">Luxury Resort Suite</th>
                 <th className="px-6 py-4 font-medium">Standard Vacation Rental</th>

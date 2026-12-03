@@ -153,7 +153,7 @@ export default function InsideVillas() {
                 </div>
 
                 <div className="mt-8 border-t border-[#1F382B]/10 pt-4 text-xs font-mono text-[#59635D]">
-                  SKANDIC INTERIOR ARCHITECTURE // STUDIO DESIGN
+                  STAYLOOPS INTERIOR ARCHITECTURE // STUDIO DESIGN
                 </div>
               </div>
             </motion.div>

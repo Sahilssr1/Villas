@@ -73,7 +73,7 @@ export default function TheSpace() {
               </p>
             </div>
             <div className="mt-8 border-t border-black/10 pt-4 text-xs font-mono text-[#5E655F]">
-              SKANDIC &middot; LOFOTEN ARCHIPELAGO
+              STAYLOOPS &middot; LOFOTEN ARCHIPELAGO
             </div>
           </div>
         </div>

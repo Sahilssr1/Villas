@@ -59,7 +59,7 @@ export default function Hero() {
           <div className="relative aspect-[16/9] w-full sm:aspect-[21/9]">
             <Image
               src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2400&q=85"
-              alt="Skandic timber cabin on a rocky shore beneath mountains beside a still fjord"
+              alt="Stayloops timber cabin on a rocky shore beneath mountains beside a still fjord"
               fill
               priority
               sizes="100vw"

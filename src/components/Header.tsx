@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { skandicProperty } from "@/data/skandic";
@@ -15,6 +16,7 @@ const navItems = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -22,9 +24,14 @@ export default function Header() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Featured landing pages under /villas/* render their own nav (FeaturedNav).
+  // Rendering this one too stacks two fixed navbars on top of each other.
+  if (pathname?.startsWith("/villas/")) return null;
 
   return (
     <header
@@ -34,24 +41,24 @@ export default function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-12">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:px-12">
         {/* Brand */}
-        <Link href="#top" className="group flex items-baseline gap-2">
+        <Link href="#top" className="group flex shrink-0 items-baseline gap-2 whitespace-nowrap">
           <span className="font-display text-xl font-medium tracking-tight text-[#1E201E]">
             {skandicProperty.name}
           </span>
-          <span className="text-xs text-[#5E655F]">
+          <span className="hidden text-xs text-[#5E655F] sm:inline">
             {skandicProperty.location}
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+        {/* Desktop Nav: only from lg up, where all six links fit on one line */}
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-xs font-normal tracking-wide text-[#5E655F] transition hover:text-[#1E201E]"
+              className="whitespace-nowrap text-xs font-normal tracking-wide text-[#5E655F] transition hover:text-[#1E201E]"
             >
               {item.label}
             </Link>
@@ -59,30 +66,32 @@ export default function Header() {
         </nav>
 
         {/* Enquire CTA */}
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           <Link
             href="#enquiry"
-            className="inline-flex rounded-full bg-[#1E201E] px-5 py-2 text-xs font-medium text-white transition hover:bg-black"
+            className="inline-flex whitespace-nowrap rounded-full bg-[#1E201E] px-5 py-2 text-xs font-medium text-white transition hover:bg-black"
           >
             Enquire
           </Link>
 
-          {/* Mobile hamburger */}
+          {/* Mobile / tablet hamburger */}
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="rounded-full p-2 text-[#1E201E] hover:bg-black/5 md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            className="rounded-full p-2 text-[#1E201E] hover:bg-black/5 lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile / tablet drawer */}
       {menuOpen && (
-        <div className="border-b border-black/5 bg-[#FAF9F6] px-6 py-6 md:hidden">
-          <nav className="flex flex-col space-y-4">
+        <div id="mobile-nav" className="border-b border-black/5 bg-[#FAF9F6] px-6 py-6 lg:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-4">
             {navItems.map((item) => (
               <Link
                 key={item.href}

@@ -72,7 +72,7 @@ export default function TheHouse() {
                   moved, and nothing was borrowed.&rdquo;
                 </p>
                 <p className="mt-3 text-xs text-[#5E655F]">
-                  Marte &amp; Anders &middot; Hosts of Skandic
+                  Marte &amp; Anders &middot; Hosts of Stayloops
                 </p>
               </div>
             </div>

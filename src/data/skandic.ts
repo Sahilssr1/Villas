@@ -44,7 +44,7 @@ export interface JournalPost {
 }
 
 export const skandicProperty = {
-  name: "Skandic",
+  name: "Stayloops",
   location: "Lofoten, Norway",
   tagline: "A house that knows how to be quiet.",
   heroHeadline: "Wake up on the far edge of the world.",

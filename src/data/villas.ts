@@ -40,8 +40,8 @@ export const formatPrice = (n: number) => `€${n.toLocaleString("en-US")}`;
 export const villas: Villa[] = [
   {
     id: "skandic-house",
-    name: "Skandic House",
-    nordicName: "Skandic",
+    name: "Stayloops House",
+    nordicName: "Stayloops",
     location: "Lofoten, Norway",
     type: "Coastal",
     pricePerNight: 210,
@@ -104,7 +104,7 @@ export const testimonials = guestReviewsList.map((g) => ({
   name: g.author,
   stay: "Lofoten, Norway",
   title: g.location,
-  villa: "Skandic House",
+  villa: "Stayloops House",
 }));
 
 export {

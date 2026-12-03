@@ -6,11 +6,11 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://villas.example"),
-  title: "Skandic — Home Rental in Lofoten, Norway",
+  title: "Stayloops — Home Rental in Lofoten, Norway",
   description:
     "A house that knows how to be quiet. A direct rental in Lofoten, Norway with wood stove, private sauna, and room for six.",
   openGraph: {
-    title: "Skandic — Home Rental in Lofoten, Norway",
+    title: "Stayloops — Home Rental in Lofoten, Norway",
     description:
       "A house that knows how to be quiet. A direct rental in Lofoten, Norway with wood stove, private sauna, and room for six.",
     type: "website",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         url: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80",
         width: 1600,
         height: 900,
-        alt: "Skandic cabin overlooking the mountain fjord",
+        alt: "Stayloops cabin overlooking the mountain fjord",
       },
     ],
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
-  name: "Skandic",
+  name: "Stayloops",
   description: "A house that knows how to be quiet. A direct rental in Lofoten, Norway.",
   url: "https://villas.example",
   address: {
