@@ -1,87 +1,69 @@
 import Link from "next/link";
 import { skandicProperty } from "@/data/skandic";
 
+const exploreLinks = [
+  { href: "#house", label: "The house" },
+  { href: "#space", label: "Included in every stay" },
+  { href: "#area", label: "What is around it" },
+  { href: "#faq", label: "Questions & answers" },
+];
+
+const bookingLinks = [
+  { href: "#booking", label: "How booking works" },
+  { href: "#rates", label: "Rates" },
+];
+
+const headingCls = "text-xs font-semibold uppercase tracking-[0.3em] text-[#171a1c]";
+const linkCls = "transition hover:text-[#171a1c] hover:underline hover:underline-offset-4";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-black/10 py-16 text-xs text-[#5E655F]">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+    <footer className="border-t border-black/10 bg-white py-16 text-sm text-[#5b6770]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand & Location */}
           <div className="md:col-span-5">
-            <Link href="#top" className="font-display text-lg font-medium tracking-tight text-[#1E201E]">
+            <Link href="#top" className="text-lg font-medium tracking-tight text-[#171a1c]">
               {skandicProperty.name}
             </Link>
-            <p className="mt-1 text-xs text-[#5E655F]">
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em]">
               {skandicProperty.location}
             </p>
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#5E655F]">
-              {skandicProperty.tagline}
-            </p>
-            <p className="mt-4 font-mono text-[11px] text-[#5E655F]">
-              A direct rental by Marte &amp; Anders.
+            <p className="mt-4 max-w-xs leading-relaxed">{skandicProperty.tagline}</p>
+            <p className="mt-2 max-w-xs leading-relaxed">
+              A direct rental by {skandicProperty.hosts.names}.
             </p>
           </div>
 
-          {/* Navigation */}
+          {/* Explore */}
           <div className="md:col-span-3">
-            <p className="font-mono uppercase text-[#1E201E]">Explore</p>
+            <p className={headingCls}>Explore</p>
             <ul className="mt-4 space-y-2">
-              <li>
-                <Link href="#house" className="hover:text-[#1E201E]">
-                  The house
-                </Link>
-              </li>
-              <li>
-                <Link href="#space" className="hover:text-[#1E201E]">
-                  The space
-                </Link>
-              </li>
-              <li>
-                <Link href="#amenities" className="hover:text-[#1E201E]">
-                  Included in every stay
-                </Link>
-              </li>
-              <li>
-                <Link href="#area" className="hover:text-[#1E201E]">
-                  What is around it
-                </Link>
-              </li>
-              <li>
-                <Link href="#rates" className="hover:text-[#1E201E]">
-                  Seasonal rates
-                </Link>
-              </li>
-              <li>
-                <Link href="#faq" className="hover:text-[#1E201E]">
-                  Questions &amp; answers
-                </Link>
-              </li>
+              {exploreLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkCls}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Journal & Stories */}
+          {/* Booking */}
           <div className="md:col-span-4">
-            <p className="font-mono uppercase text-[#1E201E]">From the house</p>
+            <p className={headingCls}>Booking</p>
             <ul className="mt-4 space-y-2">
-              <li>
-                <Link href="#journal" className="hover:text-[#1E201E]">
-                  A road that ends, and what it costs
-                </Link>
-              </li>
-              <li>
-                <Link href="#journal" className="hover:text-[#1E201E]">
-                  The case for the small window
-                </Link>
-              </li>
-              <li>
-                <Link href="#journal" className="hover:text-[#1E201E]">
-                  How to pack for a week of nothing
-                </Link>
-              </li>
-              <li className="pt-2">
+              {bookingLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkCls}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-3">
                 <Link
                   href="#enquiry"
-                  className="inline-flex rounded-full bg-[#1E201E] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-black"
+                  className="inline-flex rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#171a1c]"
                 >
                   Start an enquiry
                 </Link>
@@ -91,13 +73,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-black/10 pt-8 sm:flex-row">
+        <div className="mt-14 border-t border-black/10 pt-8 text-xs">
           <p>&copy; {new Date().getFullYear()} {skandicProperty.name}. All rights reserved.</p>
-          <div className="flex gap-4">
-            <span>Privacy Policy</span>
-            <span>&middot;</span>
-            <span>Terms of Service</span>
-          </div>
         </div>
       </div>
     </footer>

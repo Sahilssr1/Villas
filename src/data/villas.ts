@@ -1,19 +1,7 @@
-import {
-  skandicProperty,
-  spaces,
-  includedAmenities,
-  seasonalRatesList,
-  guestReviewsList,
-  journalPosts,
-  areaSpots,
-  skandicFaqs,
-} from "./skandic";
+import { guestReviewsList, skandicFaqs } from "./skandic";
 
 export type VillaType = "Island" | "Coastal" | "Beachfront";
 
-// Restored: the Coral Island House landing page (src/app/villas/
-// coral-island-house/page.tsx) and FeaturedLanding.tsx import this type.
-// (It was dropped in the Skandic data rewrite; those two files are untouched.)
 export type GalleryImage = { src: string; alt: string };
 
 export type Villa = {
@@ -65,38 +53,6 @@ export const villas: Villa[] = [
   },
 ];
 
-export const gallery = spaces.map((s) => ({
-  src: s.image,
-  alt: s.title,
-  category: "Architecture",
-  title: s.title,
-}));
-
-export const journalArticles = journalPosts.map((j) => ({
-  id: j.slug,
-  title: j.title,
-  category: "NOTES",
-  readTime: "4 min read",
-  date: j.date,
-  excerpt: j.excerpt,
-  image: j.image,
-}));
-
-export const seasonalRates = seasonalRatesList.map((r, i) => ({
-  season: r.season,
-  code: `SEASON 0${i + 1}`,
-  dates: r.period,
-  nightlyRate: parseInt(r.perNight.replace(/\D/g, "") || "210", 10),
-  weeklyRate: parseInt(r.perNight.replace(/\D/g, "") || "210", 10) * 6,
-  minStayNights: parseInt(r.minStay.replace(/\D/g, "") || "2", 10),
-  tagline: r.description,
-  inclusions: [
-    "Firewood stacked & stove laid",
-    "Private wood-fired sauna",
-    "Digital door code on arrival morning",
-  ],
-}));
-
 export const faqs = skandicFaqs;
 
 export const testimonials = guestReviewsList.map((g) => ({
@@ -106,14 +62,3 @@ export const testimonials = guestReviewsList.map((g) => ({
   title: g.location,
   villa: "Stayloops House",
 }));
-
-export {
-  skandicProperty,
-  spaces,
-  includedAmenities,
-  seasonalRatesList,
-  guestReviewsList,
-  journalPosts,
-  areaSpots,
-  skandicFaqs,
-};
