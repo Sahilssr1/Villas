@@ -160,7 +160,7 @@ export function EnquiryForm({ initialVillaId }: { initialVillaId?: string } = {}
                 dates.
               </p>
               <div className="mt-6 rounded-2xl bg-[#EAF0EB] p-4 text-xs font-mono text-[#1F382B]">
-                {checkIn} &rarr; {checkOut} &middot; {guests} Guests &middot; {selectedVilla.location}
+                {checkIn} &rarr; {checkOut} &middot; {guests} Guests
               </div>
               <p className="mt-4 text-xs text-[#59635D]">
                 Demo status: This inquiry was validated and recorded. In the production site, your
@@ -203,7 +203,7 @@ export function EnquiryForm({ initialVillaId }: { initialVillaId?: string } = {}
                   >
                     {villas.map((v) => (
                       <option key={v.id} value={v.id}>
-                        {v.name} ({v.type}) &mdash; {v.location}
+                        {v.name} ({v.type})
                       </option>
                     ))}
                   </select>

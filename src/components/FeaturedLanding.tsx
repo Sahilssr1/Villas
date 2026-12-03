@@ -65,7 +65,7 @@ const navLinks = [
   { href: "#rates", label: "Rates" },
 ];
 
-export function FeaturedNav({ name, location }: { name: string; location: string }) {
+export function FeaturedNav({ name }: { name: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -87,9 +87,6 @@ export function FeaturedNav({ name, location }: { name: string; location: string
       <nav aria-label="Featured stay navigation" className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="#top" className="leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" aria-label="Back to top of this page">
           <span className="block text-lg font-medium tracking-tight">{name}</span>
-          <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.28em] opacity-70">
-            {location}
-          </span>
         </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -187,13 +184,11 @@ const heroChapters: HeroChapter[] = [
 
 export function FeaturedHero({
   name,
-  location,
   type,
   guests,
   tagline,
 }: {
   name: string;
-  location: string;
   type: string;
   guests: number;
   tagline: string;
@@ -275,7 +270,7 @@ export function FeaturedHero({
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-40 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/80">
-          {type} · {location} · Up to {guests} guests
+          {type} · Up to {guests} guests
         </p>
         <h1 className="mt-4 max-w-4xl font-display text-6xl font-light leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl">
           {name}

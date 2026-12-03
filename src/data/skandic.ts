@@ -7,7 +7,6 @@ export interface GuestReview {
 
 export const skandicProperty = {
   name: "Stayloops",
-  location: "Lofoten, Norway",
   tagline: "A house that knows how to be quiet.",
   heroHeadline: "Wake up on the far edge of the world.",
   heroSubheadline: "Wake up in the middle of the fjord.",

@@ -6,20 +6,20 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Stayloops — Home Rental in Lofoten, Norway",
+  title: "Stayloops — Private Home Rental",
   description:
-    "A house that knows how to be quiet. A direct rental in Lofoten, Norway with wood stove, private sauna, and room for six.",
+    "A house that knows how to be quiet. A direct rental with wood stove, private sauna, and room for six.",
   openGraph: {
-    title: "Stayloops — Home Rental in Lofoten, Norway",
+    title: "Stayloops — Private Home Rental",
     description:
-      "A house that knows how to be quiet. A direct rental in Lofoten, Norway with wood stove, private sauna, and room for six.",
+      "A house that knows how to be quiet. A direct rental with wood stove, private sauna, and room for six.",
     type: "website",
     images: [
       {
         url: "/skandic/hero-poster.png",
         width: 1672,
         height: 941,
-        alt: "Stayloops House in Lofoten, Norway",
+        alt: "Stayloops House",
       },
     ],
   },

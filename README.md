@@ -1,6 +1,6 @@
 # Stayloops
 
-Website for **Stayloops House**, a direct home rental in Lofoten, Norway.
+Website for **Stayloops House**, a direct home rental.
 Built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Framer Motion and lucide-react.
 
 Live site: https://villas-six.vercel.app

@@ -21,14 +21,11 @@ export default function Footer() {
     <footer className="border-t border-black/10 bg-white py-16 text-sm text-[#5b6770]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          {/* Brand & Location */}
+          {/* Brand */}
           <div className="md:col-span-5">
             <Link href="#top" className="text-lg font-medium tracking-tight text-[#171a1c]">
               {skandicProperty.name}
             </Link>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em]">
-              {skandicProperty.location}
-            </p>
             <p className="mt-4 max-w-xs leading-relaxed">{skandicProperty.tagline}</p>
             <p className="mt-2 max-w-xs leading-relaxed">
               A direct rental by {skandicProperty.hosts.names}.

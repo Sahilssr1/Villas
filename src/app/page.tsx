@@ -61,14 +61,14 @@ const aroundImages = [
 const OG_IMAGE = `${SITE_URL}/skandic/hero-poster.png`;
 
 export const metadata: Metadata = {
-  title: "Stayloops — Home Rental in Lofoten, Norway",
-  description: `${villa.name}: ${villa.tagline} ${villa.type} stay on ${villa.location} for up to ${villa.guests} guests — ${formatPrice(villa.pricePerNight)} per night.`,
+  title: "Stayloops — Private Home Rental",
+  description: `${villa.name}: ${villa.tagline} ${villa.type} stay for up to ${villa.guests} guests — ${formatPrice(villa.pricePerNight)} per night.`,
   openGraph: {
-    title: "Stayloops — Home Rental in Lofoten, Norway",
+    title: "Stayloops — Private Home Rental",
     description: villa.tagline,
     url: SITE_URL,
     type: "website",
-    images: [{ url: OG_IMAGE, width: 1672, height: 941, alt: `${villa.name} in ${villa.location}` }],
+    images: [{ url: OG_IMAGE, width: 1672, height: 941, alt: villa.name }],
   },
 };
 
@@ -79,7 +79,6 @@ const jsonLd = {
   description: villa.tagline,
   url: SITE_URL,
   image: OG_IMAGE,
-  address: { "@type": "PostalAddress", addressLocality: villa.location },
   priceRange: `${formatPrice(villa.pricePerNight)} per night`,
 };
 
@@ -96,11 +95,10 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <FeaturedNav name={villa.name} location={villa.location} />
+      <FeaturedNav name={villa.name} />
 
       <FeaturedHero
         name={villa.name}
-        location={villa.location}
         type={villa.type}
         guests={villa.guests}
         tagline={villa.tagline}
@@ -120,7 +118,7 @@ export default function Home() {
                 {villa.tagline}
               </h2>
               <p className="mt-6 text-lg leading-relaxed" style={{ color: GREY }}>
-                {villa.name} is a {villa.type.toLowerCase()} stay on {villa.location}, made for groups of
+                {villa.name} is a {villa.type.toLowerCase()} stay made for groups of
                 up to {villa.guests}. {villa.bedrooms} bedrooms and {villa.bathrooms} bathrooms across{" "}
                 {villa.areaSqFt.toLocaleString()} sq ft give everyone room of their own, while the shared
                 spaces — and the island itself — are yours alone.
@@ -238,7 +236,7 @@ export default function Home() {
                       {t.name}
                     </p>
                     <p className="text-sm" style={{ color: GREY }}>
-                      {t.title} · Stayed {t.stay}
+                      {t.title}
                     </p>
                   </figcaption>
                 </figure>
