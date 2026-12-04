@@ -160,7 +160,7 @@ export function EnquiryForm({ initialVillaId }: { initialVillaId?: string } = {}
                 dates.
               </p>
               <div className="mt-6 rounded-2xl bg-[#EAF0EB] p-4 text-xs font-mono text-[#1F382B]">
-                {checkIn} &rarr; {checkOut} &middot; {guests} Guests &middot; {selectedVilla.location}
+                {checkIn} &rarr; {checkOut} &middot; {guests} Guests
               </div>
               <p className="mt-4 text-xs text-[#59635D]">
                 Demo status: This inquiry was validated and recorded. In the production site, your
@@ -203,7 +203,7 @@ export function EnquiryForm({ initialVillaId }: { initialVillaId?: string } = {}
                   >
                     {villas.map((v) => (
                       <option key={v.id} value={v.id}>
-                        {v.name} ({v.type}) &mdash; {v.location}
+                        {v.name} ({v.type})
                       </option>
                     ))}
                   </select>
@@ -358,65 +358,6 @@ export function EnquiryForm({ initialVillaId }: { initialVillaId?: string } = {}
                   No payment charged now &middot; 48-hour hold
                 </p>
               </div>
-            </form>
-          )}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function Newsletter() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setSubscribed(true);
-    }
-  }
-
-  return (
-    <section id="newsletter" className="border-t border-[#1F382B]/10 bg-[#FAF9F5] py-16 sm:py-20">
-      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <Reveal>
-          <div className="flex items-center justify-center gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4E6B5A]">
-              [ SKANDIC GAZETTE ]
-            </span>
-          </div>
-
-          <h2 className="mt-3 font-display text-3xl font-semibold text-[#171B18] sm:text-4xl">
-            Seasonal dispatches &amp; private openings
-          </h2>
-
-          <p className="mt-3 text-sm text-[#59635D]">
-            Receive quiet notes four times a year: solstice calendar releases, new architectural
-            additions, and seasonal archipelago travel guides. No promotional clutter.
-          </p>
-
-          {subscribed ? (
-            <div className="mt-6 rounded-2xl bg-[#EAF0EB] p-4 text-xs font-mono text-[#1F382B]">
-              Thank you for subscribing. You will receive our next seasonal dispatch.
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <input
-                type="email"
-                required
-                placeholder="Enter your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full max-w-sm rounded-full border border-[#1F382B]/20 bg-white px-5 py-3 text-xs text-[#171B18] placeholder:text-[#59635D]/60 focus:border-[#1F382B] focus:outline-2 focus:outline-[#1F382B]"
-              />
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1F382B] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#15271E] sm:w-auto"
-              >
-                <span>Subscribe</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
             </form>
           )}
         </Reveal>

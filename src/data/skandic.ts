@@ -1,33 +1,3 @@
-export interface RoomSpace {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  tag?: string;
-}
-
-export interface AmenityItem {
-  number: string;
-  title: string;
-  description: string;
-}
-
-export interface LocalAreaSpot {
-  category: string;
-  distance: string;
-  title: string;
-  description: string;
-  image: string;
-}
-
-export interface RateItem {
-  season: string;
-  period: string;
-  minStay: string;
-  perNight: string;
-  description: string;
-}
-
 export interface GuestReview {
   quote: string;
   author: string;
@@ -35,17 +5,8 @@ export interface GuestReview {
   stayDate?: string;
 }
 
-export interface JournalPost {
-  slug: string;
-  date: string;
-  title: string;
-  excerpt: string;
-  image: string;
-}
-
 export const skandicProperty = {
-  name: "Skandic",
-  location: "Lofoten, Norway",
+  name: "Stayloops",
   tagline: "A house that knows how to be quiet.",
   heroHeadline: "Wake up on the far edge of the world.",
   heroSubheadline: "Wake up in the middle of the fjord.",
@@ -82,172 +43,6 @@ export const skandicProperty = {
   },
 };
 
-const unsplash = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
-
-export const spaces: RoomSpace[] = [
-  {
-    id: "living-room",
-    title: "The Living Room",
-    description: "Curved sofa and wooden coffee tables beside a fireplace and forest-facing windows.",
-    image: unsplash("1600585154340-be6161a56a0c"),
-    tag: "LIVING",
-  },
-  {
-    id: "kitchen",
-    title: "The Kitchen & Dining",
-    description: "Timber kitchen with a stone worktop, dark cabinets, sharp knives and a table long enough for six.",
-    image: unsplash("1600607687939-ce8a6c25118c"),
-    tag: "COOKING",
-  },
-  {
-    id: "bedroom",
-    title: "The Bedrooms",
-    description: "Warm timber bedrooms with soft bedside lighting, linen sheets and views of the mountain fjord.",
-    image: unsplash("1582719478250-c89cae4dc85b"),
-    tag: "SLEEPING",
-  },
-  {
-    id: "sauna-bath",
-    title: "Sauna & Deep Bath",
-    description: "Private wood-fired cedar sauna, freestanding soaking tub, and fluffy towels ready after the weather.",
-    image: unsplash("1544816155-12df9643f363"),
-    tag: "WELLNESS",
-  },
-  {
-    id: "terrace",
-    title: "The South Deck",
-    description: "Outdoor lounge chairs on a timber terrace stepping directly toward the still fjord waters.",
-    image: unsplash("1540541338287-41700207dee6"),
-    tag: "OUTDOORS",
-  },
-];
-
-export const includedAmenities: AmenityItem[] = [
-  {
-    number: "01",
-    title: "Let yourself in",
-    description: "Your door code arrives the morning you travel.",
-  },
-  {
-    number: "02",
-    title: "Warm before you unpack",
-    description: "The stove is laid and the firewood is stacked.",
-  },
-  {
-    number: "03",
-    title: "A sauna after the weather",
-    description: "Wood-fired, private, and ready for slow evenings.",
-  },
-  {
-    number: "04",
-    title: "A proper deep bath",
-    description: "Hot water, towels, robes, soap and slippers included.",
-  },
-  {
-    number: "05",
-    title: "A kitchen for real dinners",
-    description: "Cookware, sharp knives and a table long enough for six.",
-  },
-  {
-    number: "06",
-    title: "Laundry that works",
-    description: "Washer, drying space and the basics already in the cupboard.",
-  },
-  {
-    number: "07",
-    title: "Connected when you want to be",
-    description: "Reliable Wi‑Fi without making the house feel less remote.",
-  },
-  {
-    number: "08",
-    title: "Beds made for six",
-    description: "Three bedrooms, fresh linen and room for everyone to disappear.",
-  },
-  {
-    number: "09",
-    title: "Park beside the house",
-    description: "Unload at the door—no long carry up a path.",
-  },
-  {
-    number: "10",
-    title: "Ready for winter",
-    description: "The road is cleared early and the house is built for January.",
-  },
-  {
-    number: "11",
-    title: "Our routes, not generic ones",
-    description: "A printed map marks walks worth taking in every kind of weather.",
-  },
-  {
-    number: "12",
-    title: "The hosts answer",
-    description: "Marte or Anders replies directly, usually the same day.",
-  },
-];
-
-export const areaSpots: LocalAreaSpot[] = [
-  {
-    category: "Village",
-    distance: "12 min drive",
-    title: "Reine harbour",
-    description: "A bakery, one small shop and the ferry across to Vindstad. Cash still works here.",
-    image: unsplash("1580587771525-78b9dba3b914"),
-  },
-  {
-    category: "Walking",
-    distance: "25 min drive",
-    title: "The Ryten trail",
-    description: "Four hours return over the shoulder of the mountain. The beach at the far end is worth every one of them.",
-    image: unsplash("1507525428034-b723cf961d3e"),
-  },
-  {
-    category: "Water",
-    distance: "2 min walk",
-    title: "The fjord",
-    description: "Cold, deep and unreasonably clear. There is a rowing boat in the shed if you want to use it.",
-    image: unsplash("1512917774080-9991f1c4c750"),
-  },
-  {
-    category: "Winter",
-    distance: "Starts at the door",
-    title: "The ski track",
-    description: "Groomed from January. Twelve kilometres of it before you meet a road again.",
-    image: unsplash("1510798831971-661eb04b3739"),
-  },
-];
-
-export const seasonalRatesList: RateItem[] = [
-  {
-    season: "Winter",
-    period: "November to March",
-    minStay: "3 nights minimum",
-    perNight: "€240",
-    description: "Northern lights season. Firewood and the sauna are included.",
-  },
-  {
-    season: "Spring",
-    period: "April to May",
-    minStay: "2 nights minimum",
-    perNight: "€210",
-    description: "The quietest months. Long light, snow still on the tops.",
-  },
-  {
-    season: "Summer",
-    period: "June to August",
-    minStay: "5 nights minimum",
-    perNight: "€310",
-    description: "Midnight sun. Five nights minimum, and it books a year ahead.",
-  },
-  {
-    season: "Autumn",
-    period: "September to October",
-    minStay: "2 nights minimum",
-    perNight: "€225",
-    description: "Storm season, and our own favourite time to be in the house.",
-  },
-];
-
 export const guestReviewsList: GuestReview[] = [
   {
     quote:
@@ -278,33 +73,6 @@ export const guestReviewsList: GuestReview[] = [
       "We have rented a lot of cabins in this country. This is the first one where the firewood was dry, the knives were sharp and the wifi worked. All three.",
     author: "Nils & Ingrid",
     location: "Bergen, Norway",
-  },
-];
-
-export const journalPosts: JournalPost[] = [
-  {
-    slug: "a-road-that-ends-and-what-it-costs",
-    date: "Sep 15, 2025",
-    title: "A road that ends, and what it costs",
-    excerpt:
-      "Getting here takes most of a day from almost anywhere. That is the price of the view, and it is worth being honest about it.",
-    image: unsplash("1510798831971-661eb04b3739"),
-  },
-  {
-    slug: "the-case-for-the-small-window",
-    date: "Feb 11, 2026",
-    title: "The case for the small window",
-    excerpt:
-      "Why northern houses frame the view instead of surrendering to it, and what that does to a room in February.",
-    image: unsplash("1582719478250-c89cae4dc85b"),
-  },
-  {
-    slug: "how-to-pack-for-a-week-of-nothing",
-    date: "Jan 24, 2026",
-    title: "How to pack for a week of nothing",
-    excerpt:
-      "A short list, tested over four winters. Most of it is wool. None of it is a laptop stand.",
-    image: unsplash("1544816155-12df9643f363"),
   },
 ];
 

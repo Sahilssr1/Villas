@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowRight,
   ArrowUpRight,
   ChevronDown,
   ChevronLeft,
@@ -13,8 +12,7 @@ import {
   Star,
   X,
 } from "lucide-react";
-import { faqs, formatPrice, villas, type GalleryImage } from "@/data/villas";
-import Reveal, { Eyebrow } from "./Reveal";
+import { faqs, type GalleryImage } from "@/data/villas";
 
 /* ------------------------------------------------------------------ */
 /* Skandic design tokens (local to the featured landing page).         */
@@ -55,56 +53,9 @@ export function SkandicEyebrow({
 }
 
 /* ------------------------------------------------------------------ */
-/* Featured stay banner, shown on the home page only (the landing page */
-/* never renders it). Light Skandic styling, matching the rest of the  */
-/* home page after the 2026-11-19 restyle.                             */
-/* ------------------------------------------------------------------ */
-
-export function FeaturedStay() {
-  const villa = villas.find((v) => v.id === "coral-island-house") ?? villas[0];
-  return (
-    <section aria-labelledby="featured-stay-heading" className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="grid items-center gap-10 overflow-hidden rounded-2xl bg-white ring-1 ring-black/5 lg:grid-cols-2">
-            <div className="relative block aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[280px]">
-              <Image
-                src={villa.image}
-                alt={`${villa.name} in ${villa.location}`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="p-8 sm:p-10">
-              <Eyebrow>Featured stay</Eyebrow>
-              <h2 id="featured-stay-heading" className="mt-3 font-display text-3xl font-medium tracking-tight text-[#171a1c] sm:text-4xl">
-                {villa.name}
-              </h2>
-              <p className="mt-3 text-lg text-[#5b6770]">{villa.tagline}</p>
-              <p className="mt-4 text-sm font-semibold text-[#171a1c]">
-                {villa.location} · {villa.type} · Up to {villa.guests} guests · {formatPrice(villa.pricePerNight)} / night
-              </p>
-              <Link
-                href="/villas/coral-island-house"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#171a1c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-              >
-                See the featured stay <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <p className="mt-3 text-xs text-[#5b6770]">A full landing page for one house — photos, rates, reviews and enquiry.</p>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Page-local sticky nav for the featured landing page.                */
 /* White text over the hero, inverting to black on white once scrolled;*/
-/* hamburger menu on small screens. The site-wide Header hides itself  */
-/* on /villas/* routes so the two navs never double up.                */
+/* hamburger menu on small screens. This is the site's only navbar.    */
 /* ------------------------------------------------------------------ */
 
 const navLinks = [
@@ -114,7 +65,7 @@ const navLinks = [
   { href: "#rates", label: "Rates" },
 ];
 
-export function FeaturedNav({ name, location }: { name: string; location: string }) {
+export function FeaturedNav({ name }: { name: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -136,9 +87,6 @@ export function FeaturedNav({ name, location }: { name: string; location: string
       <nav aria-label="Featured stay navigation" className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="#top" className="leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" aria-label="Back to top of this page">
           <span className="block text-lg font-medium tracking-tight">{name}</span>
-          <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.28em] opacity-70">
-            {location}
-          </span>
         </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -236,13 +184,11 @@ const heroChapters: HeroChapter[] = [
 
 export function FeaturedHero({
   name,
-  location,
   type,
   guests,
   tagline,
 }: {
   name: string;
-  location: string;
   type: string;
   guests: number;
   tagline: string;
@@ -324,7 +270,7 @@ export function FeaturedHero({
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-40 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/80">
-          {type} · {location} · Up to {guests} guests
+          {type} · Up to {guests} guests
         </p>
         <h1 className="mt-4 max-w-4xl font-display text-6xl font-light leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl">
           {name}

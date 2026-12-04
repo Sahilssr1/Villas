@@ -17,7 +17,7 @@ export default function NotFound() {
           href="/"
           className="inline-flex rounded-full bg-[#1E201E] px-6 py-2.5 text-xs font-medium text-white transition hover:bg-black"
         >
-          Return to Skandic
+          Return to Stayloops
         </Link>
       </div>
     </div>
